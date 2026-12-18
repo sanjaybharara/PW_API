@@ -20,3 +20,13 @@ test(" Test Article" , async({ request}) =>{
    expect(articleResponseJSON.articles.length).toBeGreaterThanOrEqual(10)
 });
 
+test(" Test Example" , async({ request}) =>{
+
+   const articleResponse = await request.get("https://conduit-api.bondaracademy.com/api/articles?limit=10&offset=0")
+   const articleResponseJSON = await articleResponse.json()
+
+   expect(articleResponse.status()).toBe(200)
+   //expect(articleResponseJSON.tags[0]).toEqual("Test")
+   expect(articleResponseJSON.articles.length).toBeGreaterThanOrEqual(10)
+});
+
