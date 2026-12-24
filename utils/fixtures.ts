@@ -1,15 +1,22 @@
 import { test as base } from '@playwright/test';
 import { RequestHandler } from '../utils/request-handler';
 import { APILogger } from './logger';
+import { setCustomExpectLogger } from './custom-expect';
+import { config } from '../api-test.config';
 
 export type TestOptions = {
     api: RequestHandler
+    config: typeof config
 }
 export const test = base.extend<TestOptions>({
     api: async({request}, use) =>{
-        const baseUrl = "https://conduit-api.bondaracademy.com/api"
         const logger = new APILogger()
-        const requstHandler = new RequestHandler(request, baseUrl, logger)
+        setCustomExpectLogger(logger)
+        const requstHandler = new RequestHandler(request, config.apiUrl, logger)
         await use(requstHandler)
+    },
+
+    config: async ({}, use) =>{
+        await use(config)
     }
 })
